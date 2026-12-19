@@ -381,7 +381,9 @@ const initOnboarding = () => {
 
     // Update top bar values
     document.getElementById('top-bar-name').innerText = state.user.name;
-    document.getElementById('top-bar-auth-token').innerText = `Token: ${state.user.authToken}`;
+    const topBarToken = document.getElementById('top-bar-auth-token');
+    topBarToken.innerText = `Token: ${state.user.authToken}`;
+    topBarToken.title = `Token: ${state.user.authToken}`;
     document.getElementById('metric-tax-mode').innerText = selectedMode === 'A' ? 'OPTION A' : 'OPTION B';
     
     const taxBadge = document.getElementById('badge-tax-view-mode');
@@ -1227,6 +1229,17 @@ const initBalanceEditor = () => {
       speakPrompt(`Account balance modified to ${formatCurrency(newBal)}.`);
     }
     editContainer.classList.add('hidden');
+  });
+
+  // Support Enter to save and Escape to cancel
+  directInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      saveBtn.click();
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      editContainer.classList.add('hidden');
+    }
   });
 
   // Handle clicking outside balance editor to close it

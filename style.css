@@ -103,13 +103,28 @@ body::after {
 
 .text-green { color: var(--accent-green) !important; }
 .text-cyan { color: var(--accent-cyan) !important; }
+.text-accent { color: var(--accent-cyan) !important; }
 .text-gold { color: var(--accent-gold) !important; }
+.text-yellow { color: var(--accent-gold) !important; }
+.text-blue { color: var(--accent-navy) !important; }
 .text-red { color: var(--accent-red) !important; }
 .text-purple { color: var(--accent-purple) !important; }
 .text-national-gradient {
   background: linear-gradient(90deg, var(--accent-saffron) 0%, var(--accent-navy) 50%, var(--accent-green) 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.ashok-chakra,
+.ashok-chakra-mini {
+  display: block;
+  flex-shrink: 0;
 }
 
 .glow-text {
@@ -202,6 +217,11 @@ body::after {
   background: rgba(98, 0, 234, 0.08);
   color: var(--accent-purple);
   border: 1px solid rgba(98, 0, 234, 0.2);
+}
+.badge-blue {
+  background: rgba(30, 60, 114, 0.08);
+  color: var(--accent-navy);
+  border: 1px solid rgba(30, 60, 114, 0.2);
 }
 
 /* Buttons */
@@ -326,6 +346,21 @@ body::after {
 .btn-full-width {
   width: 100%;
 }
+.btn-voice {
+  border-color: rgba(0, 136, 204, 0.3);
+  color: var(--accent-cyan);
+  background: rgba(0, 136, 204, 0.04);
+  font-size: 11px;
+  padding: 6px 12px;
+  border-radius: var(--border-radius-md);
+  white-space: nowrap;
+}
+.btn-voice:hover:not(:disabled) {
+  border-color: var(--accent-cyan);
+  background: var(--accent-cyan);
+  color: #ffffff;
+  box-shadow: 0 0 12px var(--accent-cyan-glow);
+}
 
 /* Form Styling */
 .form-group {
@@ -344,6 +379,8 @@ body::after {
 .form-group input[type="text"],
 .form-group input[type="number"],
 .form-group textarea {
+  width: 100%;
+  min-width: 0;
   background: #ffffff;
   border: 1px solid var(--border-color);
   color: var(--text-main);
@@ -395,25 +432,28 @@ body::after {
   position: fixed;
   top: 0;
   left: 0;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
   z-index: 1000;
   display: flex;
-  align-items: center;
+  align-items: safe center;
   justify-content: center;
   background: #f5eee0;
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 16px;
   transition: opacity 0.8s ease-in-out, visibility 0.8s ease-in-out;
 }
 
 .onboarding-gate {
-  position: absolute;
+  position: fixed;
   top: 0;
-  width: 50vw;
-  height: 100vh;
+  width: 50%;
+  height: 100%;
   background: #eae3d2;
   border-color: rgba(30, 60, 114, 0.15);
   z-index: 1;
+  pointer-events: none;
   transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
 }
 .left-gate {
@@ -448,11 +488,21 @@ body::after {
 .overlay-content {
   width: 100%;
   max-width: 540px;
+  margin: auto;
+  padding: 22px 24px;
   position: relative;
   z-index: 2;
   box-shadow: 0 10px 40px rgba(165, 155, 135, 0.25);
   animation: cardFadeIn 0.8s ease-out;
   transition: opacity 0.6s ease-in;
+}
+
+.overlay-content h1 {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 4px;
 }
 
 .overlay-content.fade-out {
@@ -485,6 +535,11 @@ body::after {
   font-size: 13px;
   line-height: 1.5;
   margin-bottom: 24px;
+}
+
+.glass-card:not(.overlay-content) > .desc {
+  text-align: left;
+  margin-bottom: 16px;
 }
 
 .security-note {
@@ -530,8 +585,9 @@ body::after {
 .fingerprint-svg {
   width: 44px;
   height: 44px;
-  fill: var(--accent-navy);
-  transition: fill 0.3s, transform 0.3s;
+  color: var(--accent-navy);
+  fill: none;
+  transition: color 0.3s, transform 0.3s;
 }
 
 .scanner-glow {
@@ -564,7 +620,7 @@ body::after {
 }
 
 .scanner-btn:hover .fingerprint-svg {
-  fill: var(--accent-cyan);
+  color: var(--accent-cyan);
   transform: scale(1.05);
 }
 
@@ -574,7 +630,7 @@ body::after {
   animation: pulseScan 1.5s infinite;
 }
 .scanner-btn.scanning .fingerprint-svg {
-  fill: var(--accent-gold);
+  color: var(--accent-gold);
 }
 .scanner-btn.scanning .scanner-glow {
   border-color: var(--accent-gold);
@@ -587,7 +643,7 @@ body::after {
   background: rgba(0, 143, 57, 0.1);
 }
 .scanner-btn.verified .fingerprint-svg {
-  fill: var(--accent-green);
+  color: var(--accent-green);
 }
 .scanner-btn.verified .scanner-glow {
   border-color: var(--accent-green);
@@ -617,9 +673,13 @@ body::after {
 ---------------------------------------------------- */
 dialog {
   border: none;
+  border-radius: var(--border-radius-lg);
   background: transparent;
-  width: 100%;
+  padding: 0;
+  width: calc(100% - 32px);
   max-width: 600px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
   outline: none;
   position: fixed;
   top: 50%;
@@ -847,10 +907,9 @@ dialog::backdrop {
 }
 
 .sidebar-badge {
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-50%);
+  margin-left: auto;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .sidebar-footer {
@@ -891,14 +950,25 @@ dialog::backdrop {
 /* ----------------------------------------------------
    7. TOP BAR SYSTEM
 ---------------------------------------------------- */
+.content-area {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
 .top-bar {
-  height: 80px;
+  min-height: 80px;
   background-color: rgba(255, 255, 255, 0.85);
   border-bottom: 1px solid var(--border-color);
-  padding: 0 32px;
+  padding: 12px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   z-index: 90;
@@ -909,12 +979,21 @@ dialog::backdrop {
 .user-profile-summary {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
+  min-width: 0;
+  flex: 1 1 200px;
+  max-width: 310px;
+}
+
+.profile-meta {
+  min-width: 0;
+  flex: 1;
 }
 
 .profile-pic {
   width: 42px;
   height: 42px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--accent-saffron), #ffffff, var(--accent-green));
   display: flex;
@@ -933,34 +1012,51 @@ dialog::backdrop {
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .profile-token {
   font-size: 10px;
   color: var(--accent-cyan);
   margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .live-metrics {
   display: flex;
-  gap: 24px;
+  align-items: stretch;
+  gap: 12px;
+  flex: 0 0 auto;
 }
 
 .metric-card {
   background: #ffffff;
   border: 1px solid var(--border-color);
-  padding: 8px 16px;
+  padding: 8px 14px;
   border-radius: var(--border-radius-md);
   display: flex;
   flex-direction: column;
-  min-width: 140px;
+  justify-content: center;
+  min-width: 128px;
   transition: all var(--transition-speed);
   box-shadow: 0 2px 8px rgba(165, 155, 135, 0.05);
+}
+
+.metric-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
 }
 
 .editable-balance-trigger {
   cursor: pointer;
   border-color: rgba(30, 60, 114, 0.25);
+  min-width: 196px;
 }
 .editable-balance-trigger:hover {
   border-color: var(--accent-cyan);
@@ -973,30 +1069,30 @@ dialog::backdrop {
   color: var(--text-muted);
   letter-spacing: 1px;
   margin-bottom: 2px;
+  white-space: nowrap;
 }
 
 .metric-val {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
   line-height: 1.2;
+  white-space: nowrap;
 }
 
 .balance-display-container {
   display: flex;
   align-items: center;
   position: relative;
+  min-height: 26px;
 }
 
 .balance-edit-box {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   align-items: center;
   position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  background: var(--panel-bg-solid);
+  inset: 0;
+  background: #ffffff;
   z-index: 10;
 }
 
@@ -1007,9 +1103,20 @@ dialog::backdrop {
   padding: 2px 6px;
   border-radius: var(--border-radius-sm);
   font-family: var(--font-mono);
-  font-size: 14px;
-  width: 100px;
+  font-size: 13px;
+  flex: 1;
+  min-width: 0;
+  width: 0;
+  height: 26px;
   outline: none;
+}
+
+#btn-save-balance {
+  flex-shrink: 0;
+  height: 26px;
+  padding: 0 10px;
+  font-size: 11px;
+  white-space: nowrap;
 }
 
 .mode-badge {
@@ -1019,7 +1126,8 @@ dialog::backdrop {
 .top-bar-controls {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 10px;
+  flex-shrink: 0;
 }
 
 .btn-voice-toggle {
@@ -1027,6 +1135,7 @@ dialog::backdrop {
   border-color: var(--border-color);
   padding: 6px 12px;
   font-size: 11px;
+  white-space: nowrap;
 }
 .btn-voice-toggle.muted {
   border-color: var(--accent-red);
@@ -1044,6 +1153,7 @@ dialog::backdrop {
   padding: 6px 12px;
   border-radius: var(--border-radius-sm);
   border: 1px solid var(--border-color);
+  white-space: nowrap;
 }
 
 .pulse-dot {
@@ -1079,6 +1189,8 @@ dialog::backdrop {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
   margin-bottom: 24px;
   border-bottom: 1px solid var(--border-color);
   padding-bottom: 16px;
@@ -1113,6 +1225,8 @@ dialog::backdrop {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
   margin-bottom: 20px;
 }
 
@@ -1129,6 +1243,8 @@ dialog::backdrop {
   display: flex;
   align-items: center;
   gap: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .pulse-indicator {
@@ -1144,14 +1260,20 @@ dialog::backdrop {
 
 .profile-details-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px 24px;
+  align-items: start;
 }
 
 .detail-item {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
+  min-width: 0;
+}
+
+.detail-item-span-2 {
+  grid-column: span 2;
 }
 
 .item-label {
@@ -1164,6 +1286,13 @@ dialog::backdrop {
 .item-value {
   font-size: 14px;
   font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.token-value {
+  font-size: 13px;
+  letter-spacing: 0.3px;
 }
 
 .dashboard-benchmarks-row {
@@ -1266,6 +1395,7 @@ dialog::backdrop {
   flex-direction: column;
   gap: 4px;
   flex-grow: 1;
+  min-width: 0;
 }
 
 .module-nav-card h4 {
@@ -1402,13 +1532,17 @@ dialog::backdrop {
   transform: translateX(-50%);
   z-index: 4;
   font-size: 11px;
-  letter-spacing: 2px;
+  letter-spacing: 1.5px;
   font-weight: 700;
   background: #ffffff;
   border: 1px solid var(--border-color);
   padding: 6px 16px;
   border-radius: var(--border-radius-sm);
   box-shadow: 0 4px 10px rgba(165, 155, 135, 0.15);
+  white-space: nowrap;
+  text-align: center;
+  width: max-content;
+  max-width: calc(100% - 24px);
 }
 
 /* Door control transition states */
@@ -1426,6 +1560,8 @@ dialog::backdrop {
 .door-manual-controls {
   display: flex;
   gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 .telemetry-info-panel {
@@ -1452,6 +1588,7 @@ dialog::backdrop {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   font-size: 12px;
 }
 
@@ -1467,8 +1604,8 @@ dialog::backdrop {
   background: #ffffff;
   border: 1px solid var(--border-color);
   border-radius: var(--border-radius-md);
-  padding: 12px;
-  height: 150px;
+  padding: 12px 14px;
+  height: 168px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -1592,6 +1729,8 @@ dialog::backdrop {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
   background: rgba(255, 255, 255, 0.5);
 }
 
@@ -1762,6 +1901,8 @@ dialog::backdrop {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
   margin-bottom: 8px;
 }
 
@@ -1780,6 +1921,7 @@ dialog::backdrop {
 .ledger-row {
   display: flex;
   justify-content: space-between;
+  gap: 12px;
   font-size: 13px;
 }
 
@@ -1842,10 +1984,18 @@ dialog::backdrop {
 .receipt-row {
   display: flex;
   justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
 }
 
 .receipt-row span {
   color: var(--text-muted);
+}
+
+.receipt-row strong,
+.receipt-row code {
+  text-align: right;
+  overflow-wrap: anywhere;
 }
 
 .receipt-details code {
@@ -1928,8 +2078,8 @@ dialog::backdrop {
 .rule-list {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px 20px;
 }
 
 .rule-list li {
@@ -1937,6 +2087,11 @@ dialog::backdrop {
   display: flex;
   align-items: center;
   gap: 8px;
+  white-space: nowrap;
+}
+
+.rule-list li strong {
+  white-space: nowrap;
 }
 
 .category-indicator {
@@ -1993,8 +2148,16 @@ dialog::backdrop {
 ---------------------------------------------------- */
 .wealth-planner-grid {
   display: grid;
-  grid-template-columns: 320px 1fr;
+  grid-template-columns: minmax(300px, 340px) 1fr;
   gap: 32px;
+  align-items: stretch;
+}
+
+#btn-generate-portfolio {
+  font-size: 11.5px;
+  letter-spacing: 0.5px;
+  padding: 12px 16px;
+  white-space: nowrap;
 }
 
 .wealth-input-card h3,
@@ -2078,6 +2241,7 @@ dialog::backdrop {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 32px;
+  align-items: start;
 }
 
 .loan-card h3 {
@@ -2197,6 +2361,13 @@ dialog::backdrop {
 .exif-row {
   display: flex;
   justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.exif-row strong {
+  text-align: right;
+  overflow-wrap: anywhere;
 }
 
 .exif-row span {
@@ -2225,6 +2396,8 @@ dialog::backdrop {
 .val-row {
   display: flex;
   justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .val-row span {
@@ -2332,10 +2505,10 @@ dialog::backdrop {
 
 .sanction-seal {
   position: absolute;
-  top: 32px;
-  right: 32px;
-  width: 72px;
-  height: 72px;
+  top: 20px;
+  right: 24px;
+  width: 68px;
+  height: 68px;
   border-radius: 50%;
   border: 2px dashed rgba(0, 143, 57, 0.4);
   display: flex;
@@ -2357,6 +2530,8 @@ dialog::backdrop {
 .sanction-header {
   border-bottom: 1px solid var(--border-color);
   padding-bottom: 16px;
+  padding-right: 92px;
+  min-height: 60px;
   margin-bottom: 24px;
 }
 
@@ -2376,7 +2551,7 @@ dialog::backdrop {
 
 .sanction-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
   margin-bottom: 24px;
 }
@@ -2395,12 +2570,14 @@ dialog::backdrop {
   display: block;
   margin-bottom: 12px;
   color: var(--text-main);
+  overflow-wrap: anywhere;
 }
 
 .s-val-code {
   font-size: 11px;
   color: var(--accent-navy);
   display: block;
+  overflow-wrap: anywhere;
 }
 
 .sanction-disclaimer {
@@ -2418,6 +2595,8 @@ dialog::backdrop {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
   border-top: 1px solid var(--border-color);
   padding-top: 20px;
 }
@@ -2471,8 +2650,8 @@ dialog::backdrop {
 }
 
 .vault-graphic {
-  width: 140px;
-  height: 140px;
+  width: 160px;
+  height: 160px;
   border-radius: 50%;
   background: #ffffff;
   border: 4px solid var(--accent-red);
@@ -2481,7 +2660,8 @@ dialog::backdrop {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
+  padding: 16px;
   box-shadow: 0 0 20px rgba(211, 47, 47, 0.05);
   transition: all 0.5s ease;
 }
@@ -2495,8 +2675,10 @@ dialog::backdrop {
 
 .status-overlay-text {
   font-size: 9px;
-  letter-spacing: 1px;
+  letter-spacing: 0.8px;
   font-weight: 700;
+  text-align: center;
+  line-height: 1.35;
 }
 
 /* Vault unlock state */
@@ -2519,9 +2701,16 @@ dialog::backdrop {
 .detail-row {
   display: flex;
   justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
   font-size: 12px;
   border-bottom: 1px solid rgba(0, 0, 0, 0.03);
   padding-bottom: 8px;
+}
+
+.detail-row strong {
+  text-align: right;
+  overflow-wrap: anywhere;
 }
 
 .detail-row span {
@@ -2635,6 +2824,8 @@ dialog::backdrop {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
   background: #ffffff;
 }
 
@@ -2661,7 +2852,8 @@ dialog::backdrop {
 .terminal-body {
   height: 420px;
   overflow-y: auto;
-  padding: 20px;
+  padding: 16px 20px;
+  scroll-padding-top: 16px;
   background: #ffffff;
   display: flex;
   flex-direction: column;
@@ -2790,4 +2982,143 @@ dialog::backdrop {
   0% { top: 0%; }
   50% { top: 100%; }
   100% { top: 0%; }
+}
+
+/* ----------------------------------------------------
+   20. RESPONSIVE LAYOUT BREAKPOINTS
+---------------------------------------------------- */
+@media (max-width: 1280px) {
+  .top-bar {
+    flex-wrap: wrap;
+    padding: 12px 20px;
+  }
+
+  .user-profile-summary {
+    max-width: none;
+  }
+
+  .profile-details-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1024px) {
+  .telemetry-layout,
+  .voice-layout,
+  .wealth-planner-grid,
+  .loan-grid,
+  .vault-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .app-layout {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 4px 16px rgba(165, 155, 135, 0.12);
+  }
+
+  .sidebar-brand {
+    padding: 16px 20px 12px;
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .nav-link {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 8px 12px;
+  }
+
+  .sidebar-footer {
+    display: none;
+  }
+
+  .content-area {
+    height: auto;
+    overflow: visible;
+  }
+
+  .view-viewport {
+    overflow: visible;
+    padding: 20px 16px;
+  }
+
+  .live-metrics {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .metric-card {
+    flex: 1 1 140px;
+  }
+
+  .editable-balance-trigger {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .rule-list li {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 640px) {
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .profile-details-grid,
+  .sanction-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-item-span-2 {
+    grid-column: auto;
+  }
+
+  .top-bar-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .sanction-seal {
+    position: static;
+    margin-bottom: 16px;
+    transform: rotate(-8deg);
+  }
+
+  .sanction-header {
+    padding-right: 0;
+  }
+
+  .chat-message {
+    max-width: 92%;
+  }
+
+  .chat-input-actions {
+    flex-wrap: wrap;
+  }
+
+  .floating-stop-btn {
+    bottom: 16px;
+    right: 16px;
+  }
 }
