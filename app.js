@@ -9,7 +9,7 @@
 // ----------------------------------------------------
 const state = {
   user: {
-    name: 'Karthikeya Manikandan S',
+    name: 'Mohammad Sameer A',
     account: 'SB-IND-9874102938',
     bank: 'State Bank Ecosystem',
     branch: 'Coimbatore Main DBU',
@@ -1041,9 +1041,9 @@ const initLoanSystem = () => {
     const { requested, emi } = recalculateLoan();
     let readText = '';
     if (state.speech.lang === 'ta-IN') {
-      readText = `சொத்து பிணைய கடன் அனுமதி விவரங்கள். விண்ணப்பதாரர் கார்த்திகேய மணிகண்டன். அனுமதிக்கப்பட்ட கடன் தொகை ${formatCurrency(requested)}. மாத தவணை ${formatCurrency(emi)}. வட்டி விகிதம் எட்டு புள்ளி ஐந்து சதவீதம்.`;
+      readText = `சொத்து பிணைய கடன் அனுமதி விவரங்கள். விண்ணப்பதாரர் முகமது சமீர். அனுமதிக்கப்பட்ட கடன் தொகை ${formatCurrency(requested)}. மாத தவணை ${formatCurrency(emi)}. வட்டி விகிதம் எட்டு புள்ளி ஐந்து சதவீதம்.`;
     } else if (state.speech.lang === 'hi-IN') {
-      readText = `संपत्ति ऋण मंजूरी ज्ञापन। उधारकर्ता कार्तिकेय मणिकंदन है। स्वीकृत ऋण राशि ${formatCurrency(requested)} रुपये है। मासिक ईएमआई ${formatCurrency(emi)} रुपये है। ब्याज दर आठ दशमलव पांच प्रतिशत है।`;
+      readText = `संपत्ति ऋण मंजूरी ज्ञापन। उधारकर्ता मोहम्मद समीर है। स्वीकृत ऋण राशि ${formatCurrency(requested)} रुपये है। मासिक ईएमआई ${formatCurrency(emi)} रुपये है। ब्याज दर आठ दशमलव पांच प्रतिशत है।`;
     } else {
       readText = `Loan sanction memorandum details. Borrower is ${state.user.name}. Sanctioned loan principal is ${formatCurrency(requested)} at a fixed interest rate of eight point five percent per annum. Estimated monthly installment is ${formatCurrency(emi)}.`;
     }
