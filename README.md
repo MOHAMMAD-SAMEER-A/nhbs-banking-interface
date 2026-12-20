@@ -27,17 +27,18 @@
 
 ### Top Bar & Global Controls
 
-- **Inline Balance Editor:** Click the **Bank Balance** card in the header to update the simulated balance live (logged to the Audit Ledger and announced via TTS).
+- **Inline Balance Editor:** Click the **Bank Balance** card in the header to update the simulated balance live (`Enter` to save, `Escape` to cancel; logged to the Audit Ledger and announced via TTS).
 - **Live Metrics:** Displays current balance (`en-IN` INR formatting), **Tax Debited Pool**, and active **Tax Framework** (`OPTION A` / `OPTION B`).
 - **Voice Controls:** Global `Voice: ON / OFF` mute toggle, floating **Stop Audio** button while speech is active, and automatic speech cancellation on view navigation.
+- **Responsive Layout:** Adapts across desktop, tablet, and mobile viewports with CSS `@media` breakpoints (`1280px`, `1024px`, `900px`, `640px`).
 
 ---
 
 ## Tech Stack
 
-- **Markup:** HTML5 with inline SVGs (`index.html`, 1,178 lines)
-- **Styling:** CSS3 custom properties, glassmorphism, animations (`style.css`, 2,793 lines)
-- **Logic:** Vanilla JavaScript ES Modules (`app.js`, 1,337 lines)
+- **Markup:** HTML5 with inline SVGs and SVG favicon (`index.html`, 1,342 lines)
+- **Styling:** CSS3 custom properties, glassmorphism, animations, and responsive `@media` breakpoints (`style.css`, 3,372 lines)
+- **Logic:** Vanilla JavaScript ES Modules (`app.js`, 1,350 lines)
 - **Build Tool:** [Vite](https://vite.dev/) `^6.1.0` (`devDependency` only — zero runtime dependencies)
 - **Browser APIs:** Web Speech API (`window.speechSynthesis`), HTML `<dialog>`, `Intl.NumberFormat` (`en-IN`)
 - **Typography:** Google Fonts — `Inter`, `Orbitron`, `Share Tech Mono`
@@ -91,7 +92,7 @@ npm run dev
 
 ## Quick Walkthrough (Demo Defaults)
 
-1. **Onboarding:** Default pre-filled profile (`Karthikeya Manikandan S`, `SB-IND-9874102938`, `ABCDE1234F`, starting balance `₹2,48,500`). Tap the fingerprint ring to simulate eKYC verification and open the entry gate.
+1. **Onboarding:** Default pre-filled profile (`Mohammad Sameer A`, `SB-IND-9874102938`, `ABCDE1234F`, starting balance `₹2,48,500`). Tap the fingerprint ring to simulate eKYC verification and open the entry gate.
 2. **Tax Framework:** Choose **Option A** (annual ITR) or **Option B** (continuous micro-tax auto-debit) and click **Secure Initialization**.
 3. **Vault Locker:** Enter default PIN `1234`, press **ENTER**, then click the fingerprint scanner to toggle lock state.
 4. **Property Loan:** Click **Load Sample Deed** and **Load Sample Photo** to simulate EXIF verification and unlock **Generate Digital Sanction Letter**.
