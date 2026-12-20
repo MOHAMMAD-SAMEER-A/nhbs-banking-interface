@@ -4,37 +4,48 @@
    1. DESIGN SYSTEM & ROOT VARIABLES
 ---------------------------------------------------- */
 :root {
-  --bg-color: #fdfbf7; /* Premium warm light cream */
+  --bg-color: #fdfbf7;
+  /* Premium warm light cream */
   --panel-bg: rgba(255, 255, 255, 0.8);
-  --panel-bg-solid: #fcfaf3; /* Deep cream */
-  
+  --panel-bg-solid: #fcfaf3;
+  /* Deep cream */
+
   /* Saturated Color Palette optimized for light theme contrast */
-  --accent-cyan: #0088cc; /* Deep readable cyan */
+  --accent-cyan: #0088cc;
+  /* Deep readable cyan */
   --accent-cyan-glow: rgba(0, 136, 204, 0.15);
-  --accent-navy: #1e3c72; /* National navy blue */
+  --accent-navy: #1e3c72;
+  /* National navy blue */
   --accent-navy-glow: rgba(30, 60, 114, 0.15);
-  --accent-green: #008f39; /* Readable success green */
+  --accent-green: #008f39;
+  /* Readable success green */
   --accent-green-glow: rgba(0, 143, 57, 0.15);
-  --accent-gold: #c67a00; /* Amber/gold */
+  --accent-gold: #c67a00;
+  /* Amber/gold */
   --accent-gold-glow: rgba(198, 122, 0, 0.15);
-  --accent-saffron: #d35400; /* Saffron orange */
+  --accent-saffron: #d35400;
+  /* Saffron orange */
   --accent-saffron-glow: rgba(211, 84, 0, 0.15);
-  
+
   /* Saturated additional accents */
-  --accent-red: #d32f2f; /* Deep readable red */
+  --accent-red: #d32f2f;
+  /* Deep readable red */
   --accent-red-glow: rgba(211, 47, 47, 0.15);
-  --accent-purple: #6200ea; /* Rich purple */
+  --accent-purple: #6200ea;
+  /* Rich purple */
   --accent-purple-glow: rgba(98, 0, 234, 0.15);
-  
-  --text-main: #182233; /* Dark navy charcoal for primary text */
-  --text-muted: #5e6c84; /* Slate gray for secondary text */
+
+  --text-main: #182233;
+  /* Dark navy charcoal for primary text */
+  --text-muted: #5e6c84;
+  /* Slate gray for secondary text */
   --border-color: rgba(30, 60, 114, 0.15);
   --border-glow: rgba(0, 136, 204, 0.08);
-  
+
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'Share Tech Mono', monospace;
   --font-display: 'Orbitron', sans-serif;
-  
+
   --transition-speed: 0.3s;
   --border-radius-sm: 4px;
   --border-radius-md: 8px;
@@ -51,7 +62,8 @@
   padding: 0;
 }
 
-html, body {
+html,
+body {
   width: 100%;
   height: 100%;
   background-color: var(--bg-color);
@@ -81,7 +93,7 @@ body::after {
   left: 0;
   width: 100%;
   height: 100%;
-  background-image: 
+  background-image:
     linear-gradient(rgba(30, 60, 114, 0.04) 1px, transparent 1px),
     linear-gradient(90deg, rgba(30, 60, 114, 0.04) 1px, transparent 1px);
   background-size: 50px 50px;
@@ -93,22 +105,48 @@ body::after {
 .font-orbitron {
   font-family: var(--font-display);
 }
+
 .font-mono {
   font-family: var(--font-mono);
   letter-spacing: 0.5px;
 }
+
 .font-sans {
   font-family: var(--font-sans);
 }
 
-.text-green { color: var(--accent-green) !important; }
-.text-cyan { color: var(--accent-cyan) !important; }
-.text-accent { color: var(--accent-cyan) !important; }
-.text-gold { color: var(--accent-gold) !important; }
-.text-yellow { color: var(--accent-gold) !important; }
-.text-blue { color: var(--accent-navy) !important; }
-.text-red { color: var(--accent-red) !important; }
-.text-purple { color: var(--accent-purple) !important; }
+.text-green {
+  color: var(--accent-green) !important;
+}
+
+.text-cyan {
+  color: var(--accent-cyan) !important;
+}
+
+.text-accent {
+  color: var(--accent-cyan) !important;
+}
+
+.text-gold {
+  color: var(--accent-gold) !important;
+}
+
+.text-yellow {
+  color: var(--accent-gold) !important;
+}
+
+.text-blue {
+  color: var(--accent-navy) !important;
+}
+
+.text-red {
+  color: var(--accent-red) !important;
+}
+
+.text-purple {
+  color: var(--accent-purple) !important;
+}
+
 .text-national-gradient {
   background: linear-gradient(90deg, var(--accent-saffron) 0%, var(--accent-navy) 50%, var(--accent-green) 100%);
   -webkit-background-clip: text;
@@ -136,13 +174,16 @@ body::after {
   width: 6px;
   height: 6px;
 }
+
 ::-webkit-scrollbar-track {
   background: var(--bg-color);
 }
+
 ::-webkit-scrollbar-thumb {
   background: rgba(30, 60, 114, 0.2);
   border-radius: 3px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent-cyan);
 }
@@ -162,6 +203,7 @@ body::after {
   overflow: hidden;
   transition: border-color var(--transition-speed), box-shadow var(--transition-speed), background var(--transition-speed);
 }
+
 .glass-card:hover {
   border-color: rgba(30, 60, 114, 0.35);
   box-shadow: 0 8px 32px 0 rgba(30, 60, 114, 0.08);
@@ -188,36 +230,43 @@ body::after {
   letter-spacing: 0.5px;
   text-transform: uppercase;
 }
+
 .badge-green {
   background: rgba(0, 143, 57, 0.1);
   color: var(--accent-green);
   border: 1px solid rgba(0, 143, 57, 0.2);
 }
+
 .badge-cyan {
   background: rgba(0, 136, 204, 0.1);
   color: var(--accent-cyan);
   border: 1px solid rgba(0, 136, 204, 0.2);
 }
+
 .badge-accent {
   background: rgba(30, 60, 114, 0.08);
   color: var(--accent-navy);
   border: 1px solid rgba(30, 60, 114, 0.2);
 }
+
 .badge-red {
   background: rgba(211, 47, 47, 0.1);
   color: var(--accent-red);
   border: 1px solid rgba(211, 47, 47, 0.2);
 }
+
 .badge-yellow {
   background: rgba(198, 122, 0, 0.1);
   color: var(--accent-gold);
   border: 1px solid rgba(198, 122, 0, 0.2);
 }
+
 .badge-purple {
   background: rgba(98, 0, 234, 0.08);
   color: var(--accent-purple);
   border: 1px solid rgba(98, 0, 234, 0.2);
 }
+
 .badge-blue {
   background: rgba(30, 60, 114, 0.08);
   color: var(--accent-navy);
@@ -242,6 +291,7 @@ body::after {
   transition: all var(--transition-speed) ease;
   user-select: none;
 }
+
 .btn:hover:not(:disabled) {
   background: var(--accent-navy);
   border-color: var(--accent-navy);
@@ -249,9 +299,11 @@ body::after {
   box-shadow: 0 0 15px var(--accent-navy-glow);
   transform: translateY(-1px);
 }
+
 .btn:active:not(:disabled) {
   transform: translateY(0);
 }
+
 .btn:disabled {
   opacity: 0.4;
   cursor: not-allowed;
@@ -263,6 +315,7 @@ body::after {
   color: #ffffff;
   font-weight: 700;
 }
+
 .btn-primary:hover:not(:disabled) {
   background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-navy) 100%);
   color: #ffffff;
@@ -274,6 +327,7 @@ body::after {
   border-color: rgba(0, 143, 57, 0.25);
   color: var(--accent-green);
 }
+
 .btn-green:hover:not(:disabled) {
   background: var(--accent-green);
   color: #ffffff;
@@ -286,6 +340,7 @@ body::after {
   border-color: rgba(211, 47, 47, 0.25);
   color: var(--accent-red);
 }
+
 .btn-red:hover:not(:disabled) {
   background: var(--accent-red);
   color: #ffffff;
@@ -298,6 +353,7 @@ body::after {
   border-color: rgba(0, 136, 204, 0.25);
   color: var(--accent-cyan);
 }
+
 .btn-cyan:hover:not(:disabled) {
   background: var(--accent-cyan);
   color: #ffffff;
@@ -310,6 +366,7 @@ body::after {
   border-color: rgba(30, 60, 114, 0.25);
   color: var(--accent-navy);
 }
+
 .btn-blue:hover:not(:disabled) {
   background: var(--accent-navy);
   color: #ffffff;
@@ -322,6 +379,7 @@ body::after {
   border-color: rgba(98, 0, 234, 0.25);
   color: var(--accent-purple);
 }
+
 .btn-purple:hover:not(:disabled) {
   background: var(--accent-purple);
   color: #ffffff;
@@ -333,19 +391,23 @@ body::after {
   padding: 6px 12px;
   font-size: 11px;
 }
+
 .btn-outline {
   background: transparent;
   border-color: rgba(24, 34, 51, 0.15);
 }
+
 .btn-outline:hover:not(:disabled) {
   background: rgba(24, 34, 51, 0.04);
   border-color: rgba(24, 34, 51, 0.3);
   color: var(--text-main);
   box-shadow: none;
 }
+
 .btn-full-width {
   width: 100%;
 }
+
 .btn-voice {
   border-color: rgba(0, 136, 204, 0.3);
   color: var(--accent-cyan);
@@ -355,6 +417,7 @@ body::after {
   border-radius: var(--border-radius-md);
   white-space: nowrap;
 }
+
 .btn-voice:hover:not(:disabled) {
   border-color: var(--accent-cyan);
   background: var(--accent-cyan);
@@ -369,6 +432,7 @@ body::after {
   flex-direction: column;
   gap: 6px;
 }
+
 .form-group label {
   font-size: 11px;
   color: var(--text-muted);
@@ -376,6 +440,7 @@ body::after {
   letter-spacing: 1px;
   font-weight: 600;
 }
+
 .form-group input[type="text"],
 .form-group input[type="number"],
 .form-group textarea {
@@ -391,16 +456,19 @@ body::after {
   outline: none;
   transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
 }
+
 .form-group input:focus,
 .form-group textarea:focus {
   border-color: var(--accent-cyan);
   box-shadow: 0 0 10px rgba(0, 136, 204, 0.15);
 }
+
 .form-row {
   display: flex;
   gap: 16px;
   margin-bottom: 4px;
 }
+
 .form-row .form-group {
   flex: 1;
 }
@@ -416,14 +484,26 @@ body::after {
   cursor: pointer;
   transition: border-color var(--transition-speed);
 }
+
 .form-input-dropdown:focus {
   border-color: var(--accent-cyan);
 }
 
-.margin-top { margin-top: 16px; }
-.margin-top-lg { margin-top: 24px; }
-.margin-bottom { margin-bottom: 16px; }
-.margin-bottom-lg { margin-bottom: 24px; }
+.margin-top {
+  margin-top: 16px;
+}
+
+.margin-top-lg {
+  margin-top: 24px;
+}
+
+.margin-bottom {
+  margin-bottom: 16px;
+}
+
+.margin-bottom-lg {
+  margin-bottom: 24px;
+}
 
 /* ----------------------------------------------------
    4. VIEW 1: ONBOARDING GATE OVERLAY & GATE SIMULATOR
@@ -456,10 +536,12 @@ body::after {
   pointer-events: none;
   transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
 }
+
 .left-gate {
   left: 0;
   border-right: 2px solid var(--accent-navy);
 }
+
 .right-gate {
   right: 0;
   border-left: 2px solid var(--accent-navy);
@@ -476,9 +558,11 @@ body::after {
 .overlay.gate-open .left-gate {
   transform: translateX(-100%);
 }
+
 .overlay.gate-open .right-gate {
   transform: translateX(100%);
 }
+
 .overlay.gate-open {
   opacity: 0;
   visibility: hidden;
@@ -537,7 +621,7 @@ body::after {
   margin-bottom: 24px;
 }
 
-.glass-card:not(.overlay-content) > .desc {
+.glass-card:not(.overlay-content)>.desc {
   text-align: left;
   margin-bottom: 16px;
 }
@@ -629,9 +713,11 @@ body::after {
   border-color: var(--accent-gold);
   animation: pulseScan 1.5s infinite;
 }
+
 .scanner-btn.scanning .fingerprint-svg {
   color: var(--accent-gold);
 }
+
 .scanner-btn.scanning .scanner-glow {
   border-color: var(--accent-gold);
   box-shadow: 0 0 15px var(--accent-gold-glow);
@@ -642,9 +728,11 @@ body::after {
   border-color: var(--accent-green);
   background: rgba(0, 143, 57, 0.1);
 }
+
 .scanner-btn.verified .fingerprint-svg {
   color: var(--accent-green);
 }
+
 .scanner-btn.verified .scanner-glow {
   border-color: var(--accent-green);
   box-shadow: 0 0 20px var(--accent-green-glow);
@@ -665,8 +753,14 @@ body::after {
   color: var(--text-muted);
   min-height: 18px;
 }
-.status-msg.success { color: var(--accent-green); }
-.status-msg.error { color: var(--accent-red); }
+
+.status-msg.success {
+  color: var(--accent-green);
+}
+
+.status-msg.error {
+  color: var(--accent-red);
+}
 
 /* ----------------------------------------------------
    5. VIEW 2: TAX FRAMEWORK MODAL
@@ -779,19 +873,19 @@ dialog::backdrop {
   background: #fbf9f4;
 }
 
-.tax-option-card input[type="radio"]:checked + .card-inner {
+.tax-option-card input[type="radio"]:checked+.card-inner {
   border-color: var(--accent-navy);
   background: rgba(30, 60, 114, 0.04);
   box-shadow: 0 0 15px rgba(30, 60, 114, 0.08);
 }
 
-.tax-option-card input[type="radio"]:checked + .card-inner .option-letter {
+.tax-option-card input[type="radio"]:checked+.card-inner .option-letter {
   background: var(--accent-navy);
   color: #ffffff;
   border-color: var(--accent-navy);
 }
 
-.tax-option-card input[type="radio"]:checked + .card-inner h3 {
+.tax-option-card input[type="radio"]:checked+.card-inner h3 {
   color: var(--accent-navy);
 }
 
@@ -1058,6 +1152,7 @@ dialog::backdrop {
   border-color: rgba(30, 60, 114, 0.25);
   min-width: 196px;
 }
+
 .editable-balance-trigger:hover {
   border-color: var(--accent-cyan);
   background: #fbf9f4;
@@ -1137,6 +1232,7 @@ dialog::backdrop {
   font-size: 11px;
   white-space: nowrap;
 }
+
 .btn-voice-toggle.muted {
   border-color: var(--accent-red);
   color: var(--accent-red);
@@ -1161,6 +1257,7 @@ dialog::backdrop {
   height: 6px;
   border-radius: 50%;
 }
+
 .pulse-dot.green {
   background: var(--accent-green);
   box-shadow: 0 0 8px var(--accent-green);
@@ -1252,6 +1349,7 @@ dialog::backdrop {
   height: 8px;
   border-radius: 50%;
 }
+
 .pulse-indicator.green {
   background: var(--accent-green);
   box-shadow: 0 0 10px var(--accent-green);
@@ -1404,6 +1502,7 @@ dialog::backdrop {
   letter-spacing: 0.5px;
   transition: color var(--transition-speed);
 }
+
 .module-nav-card:hover h4 {
   color: var(--accent-navy);
 }
@@ -1430,10 +1529,12 @@ dialog::backdrop {
   height: 6px;
   border-radius: 50%;
 }
+
 .status-dot.green {
   background: var(--accent-green);
   box-shadow: 0 0 6px var(--accent-green);
 }
+
 .status-dot.red {
   background: var(--accent-red);
   box-shadow: 0 0 6px var(--accent-red);
@@ -1487,6 +1588,7 @@ dialog::backdrop {
   left: 0;
   border-right: 2px solid var(--accent-navy);
 }
+
 .right-door {
   right: 0;
   border-left: 2px solid var(--accent-navy);
@@ -1549,9 +1651,11 @@ dialog::backdrop {
 .door-frame.open .left-door {
   transform: translateX(-90%);
 }
+
 .door-frame.open .right-door {
   transform: translateX(90%);
 }
+
 .door-frame.open .laser-beams {
   opacity: 0;
   pointer-events: none;
@@ -1680,13 +1784,34 @@ dialog::backdrop {
   background: var(--accent-cyan);
   animation: audioWave 1.2s infinite ease-in-out;
 }
-.waveform-animation.speaking .wave-bar:nth-child(2) { animation-delay: 0.15s; }
-.waveform-animation.speaking .wave-bar:nth-child(3) { animation-delay: 0.3s; }
-.waveform-animation.speaking .wave-bar:nth-child(4) { animation-delay: 0.45s; }
-.waveform-animation.speaking .wave-bar:nth-child(5) { animation-delay: 0.6s; }
-.waveform-animation.speaking .wave-bar:nth-child(6) { animation-delay: 0.75s; }
-.waveform-animation.speaking .wave-bar:nth-child(7) { animation-delay: 0.9s; }
-.waveform-animation.speaking .wave-bar:nth-child(8) { animation-delay: 1.05s; }
+
+.waveform-animation.speaking .wave-bar:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.waveform-animation.speaking .wave-bar:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.waveform-animation.speaking .wave-bar:nth-child(4) {
+  animation-delay: 0.45s;
+}
+
+.waveform-animation.speaking .wave-bar:nth-child(5) {
+  animation-delay: 0.6s;
+}
+
+.waveform-animation.speaking .wave-bar:nth-child(6) {
+  animation-delay: 0.75s;
+}
+
+.waveform-animation.speaking .wave-bar:nth-child(7) {
+  animation-delay: 0.9s;
+}
+
+.waveform-animation.speaking .wave-bar:nth-child(8) {
+  animation-delay: 1.05s;
+}
 
 .broadcast-presets {
   display: flex;
@@ -1706,6 +1831,7 @@ dialog::backdrop {
   font-weight: 600;
   transition: all var(--transition-speed);
 }
+
 .preset-speech-btn:hover {
   border-color: var(--accent-navy);
   background: rgba(30, 60, 114, 0.04);
@@ -1800,6 +1926,7 @@ dialog::backdrop {
 .chat-message.bot-msg {
   align-self: flex-start;
 }
+
 .chat-message.bot-msg p {
   background: #ffffff;
   border: 1px solid var(--border-color);
@@ -1811,6 +1938,7 @@ dialog::backdrop {
 .chat-message.user-msg {
   align-self: flex-end;
 }
+
 .chat-message.user-msg p {
   background: rgba(98, 0, 234, 0.06);
   border: 1px solid rgba(98, 0, 234, 0.2);
@@ -1823,6 +1951,7 @@ dialog::backdrop {
   color: var(--text-muted);
   align-self: flex-end;
 }
+
 .chat-message.bot-msg .message-time {
   align-self: flex-start;
 }
@@ -1847,6 +1976,7 @@ dialog::backdrop {
   white-space: nowrap;
   transition: all var(--transition-speed);
 }
+
 .suggest-chip:hover {
   border-color: var(--accent-purple);
   color: var(--accent-purple);
@@ -1872,6 +2002,7 @@ dialog::backdrop {
   outline: none;
   width: 100%;
 }
+
 .chat-input-area input:focus {
   border-color: var(--accent-purple);
 }
@@ -2024,6 +2155,7 @@ dialog::backdrop {
   transition: all var(--transition-speed);
   box-shadow: 0 2px 6px rgba(165, 155, 135, 0.04);
 }
+
 .spend-btn small {
   color: var(--text-muted);
   font-size: 10px;
@@ -2039,22 +2171,27 @@ dialog::backdrop {
   border-color: var(--accent-red);
   background: rgba(211, 47, 47, 0.02);
 }
+
 .btn-service:hover {
   border-color: var(--accent-purple);
   background: rgba(98, 0, 234, 0.02);
 }
+
 .btn-standard:hover {
   border-color: var(--accent-navy);
   background: rgba(30, 60, 114, 0.02);
 }
+
 .btn-essential:hover {
   border-color: var(--accent-cyan);
   background: rgba(0, 136, 204, 0.02);
 }
+
 .btn-precious:hover {
   border-color: var(--accent-gold);
   background: rgba(198, 122, 0, 0.02);
 }
+
 .btn-exempt:hover {
   border-color: var(--accent-green);
   background: rgba(0, 143, 57, 0.02);
@@ -2099,12 +2236,30 @@ dialog::backdrop {
   height: 8px;
   border-radius: 50%;
 }
-.category-indicator.luxury { background: var(--accent-red); }
-.category-indicator.service { background: var(--accent-purple); }
-.category-indicator.standard { background: var(--accent-navy); }
-.category-indicator.essential { background: var(--accent-cyan); }
-.category-indicator.precious { background: var(--accent-gold); }
-.category-indicator.exempt { background: var(--accent-green); }
+
+.category-indicator.luxury {
+  background: var(--accent-red);
+}
+
+.category-indicator.service {
+  background: var(--accent-purple);
+}
+
+.category-indicator.standard {
+  background: var(--accent-navy);
+}
+
+.category-indicator.essential {
+  background: var(--accent-cyan);
+}
+
+.category-indicator.precious {
+  background: var(--accent-gold);
+}
+
+.category-indicator.exempt {
+  background: var(--accent-green);
+}
 
 .simulation-ledger-box h4 {
   font-size: 12px;
@@ -2215,10 +2370,12 @@ dialog::backdrop {
   background: linear-gradient(90deg, var(--accent-navy), var(--accent-cyan));
   box-shadow: 0 0 8px var(--accent-navy-glow);
 }
+
 .sgb-bg {
   background: linear-gradient(90deg, var(--accent-gold), var(--accent-saffron));
   box-shadow: 0 0 8px var(--accent-gold-glow);
 }
+
 .mutual-bg {
   background: linear-gradient(90deg, var(--accent-purple), var(--accent-cyan));
   box-shadow: 0 0 8px var(--accent-purple-glow);
@@ -2285,6 +2442,7 @@ dialog::backdrop {
   fill: var(--text-muted);
   transition: fill var(--transition-speed);
 }
+
 .upload-slot:hover .upload-icon {
   fill: var(--accent-navy);
 }
@@ -2425,6 +2583,7 @@ dialog::backdrop {
   outline: none;
   margin: 12px 0;
 }
+
 .cyber-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   width: 16px;
@@ -2435,6 +2594,7 @@ dialog::backdrop {
   cursor: pointer;
   transition: transform 0.15s;
 }
+
 .cyber-slider::-webkit-slider-thumb:hover {
   transform: scale(1.2);
 }
@@ -2448,11 +2608,13 @@ dialog::backdrop {
   gap: 10px;
   margin: 12px 0;
 }
+
 .compliance-alert-box p {
   font-size: 11px;
   color: var(--text-muted);
   line-height: 1.4;
 }
+
 .warning-icon {
   font-size: 14px;
 }
@@ -2638,8 +2800,15 @@ dialog::backdrop {
   justify-content: center;
 }
 
-.flex-center { display: flex; align-items: center; justify-content: center; }
-.flex-column { flex-direction: column; }
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-column {
+  flex-direction: column;
+}
 
 .vault-status-card h3 {
   font-size: 14px;
@@ -2686,6 +2855,7 @@ dialog::backdrop {
   border-color: var(--accent-green);
   box-shadow: 0 0 25px rgba(0, 143, 57, 0.1);
 }
+
 .vault-graphic.unlocked .vault-svg {
   fill: var(--accent-green);
 }
@@ -2765,6 +2935,7 @@ dialog::backdrop {
   transition: all var(--transition-speed);
   box-shadow: 0 2px 6px rgba(165, 155, 135, 0.04);
 }
+
 .pin-btn:hover {
   background: rgba(30, 60, 114, 0.04);
   border-color: var(--accent-navy);
@@ -2804,6 +2975,7 @@ dialog::backdrop {
   height: 52px;
   flex-shrink: 0;
 }
+
 .scanner-btn.small .fingerprint-svg {
   width: 24px;
   height: 24px;
@@ -2878,11 +3050,26 @@ dialog::backdrop {
   flex-shrink: 0;
   font-size: 11px;
 }
-.tag-system { color: var(--accent-navy); }
-.tag-security { color: var(--accent-red); }
-.tag-tax { color: var(--accent-gold); }
-.tag-trans { color: var(--accent-green); }
-.tag-vault { color: var(--accent-purple); }
+
+.tag-system {
+  color: var(--accent-navy);
+}
+
+.tag-security {
+  color: var(--accent-red);
+}
+
+.tag-tax {
+  color: var(--accent-gold);
+}
+
+.tag-trans {
+  color: var(--accent-green);
+}
+
+.tag-vault {
+  color: var(--accent-purple);
+}
 
 .terminal-row .msg {
   color: var(--text-main);
@@ -2913,6 +3100,7 @@ dialog::backdrop {
   animation: pulseScan 2s infinite;
   transition: transform var(--transition-speed);
 }
+
 .floating-stop-btn:hover {
   transform: translateY(-2px);
   background: var(--accent-red);
@@ -2927,6 +3115,7 @@ dialog::backdrop {
     opacity: 0;
     transform: scale(0.96) translateY(10px);
   }
+
   to {
     opacity: 1;
     transform: scale(1) translateY(0);
@@ -2934,8 +3123,13 @@ dialog::backdrop {
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes slideDown {
@@ -2943,6 +3137,7 @@ dialog::backdrop {
     opacity: 0;
     transform: translateY(-10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -2950,38 +3145,89 @@ dialog::backdrop {
 }
 
 @keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes pulseDot {
-  0% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.2); opacity: 0.6; }
-  100% { transform: scale(1); opacity: 1; }
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.2);
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
 @keyframes pulseScan {
-  0% { box-shadow: 0 0 5px rgba(211, 47, 47, 0.1); }
-  50% { box-shadow: 0 0 15px rgba(211, 47, 47, 0.35); }
-  100% { box-shadow: 0 0 5px rgba(211, 47, 47, 0.1); }
+  0% {
+    box-shadow: 0 0 5px rgba(211, 47, 47, 0.1);
+  }
+
+  50% {
+    box-shadow: 0 0 15px rgba(211, 47, 47, 0.35);
+  }
+
+  100% {
+    box-shadow: 0 0 5px rgba(211, 47, 47, 0.1);
+  }
 }
 
 @keyframes scaleGlow {
-  0% { transform: scale(1); opacity: 0.8; }
-  50% { transform: scale(1.15); opacity: 0; }
-  100% { transform: scale(1); opacity: 0.8; }
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
 }
 
 @keyframes audioWave {
-  0% { height: 8px; }
-  50% { height: 32px; }
-  100% { height: 8px; }
+  0% {
+    height: 8px;
+  }
+
+  50% {
+    height: 32px;
+  }
+
+  100% {
+    height: 8px;
+  }
 }
 
 @keyframes laserScan {
-  0% { top: 0%; }
-  50% { top: 100%; }
-  100% { top: 0%; }
+  0% {
+    top: 0%;
+  }
+
+  50% {
+    top: 100%;
+  }
+
+  100% {
+    top: 0%;
+  }
 }
 
 /* ----------------------------------------------------
@@ -3003,6 +3249,7 @@ dialog::backdrop {
 }
 
 @media (max-width: 1024px) {
+
   .telemetry-layout,
   .voice-layout,
   .wealth-planner-grid,
