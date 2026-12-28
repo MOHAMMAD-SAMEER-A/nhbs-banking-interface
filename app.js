@@ -568,7 +568,12 @@ const processChatbotQuery = (query) => {
   // Render User Message
   const userRow = document.createElement('div');
   userRow.className = 'chat-message user-msg';
-  userRow.innerHTML = `<p>${query}</p><span class="message-time font-mono">${getTimestamp().split(' ')[1]}</span>`;
+  const userMessage = document.createElement('p');
+  userMessage.textContent = query;
+  const userTime = document.createElement('span');
+  userTime.className = 'message-time font-mono';
+  userTime.textContent = getTimestamp().split(' ')[1];
+  userRow.append(userMessage, userTime);
   chatHistory.appendChild(userRow);
   chatHistory.scrollTop = chatHistory.scrollHeight;
 
@@ -623,7 +628,12 @@ const processChatbotQuery = (query) => {
   setTimeout(() => {
     const botRow = document.createElement('div');
     botRow.className = 'chat-message bot-msg';
-    botRow.innerHTML = `<p>${responseText}</p><span class="message-time font-mono">${getTimestamp().split(' ')[1]}</span>`;
+    const botMessage = document.createElement('p');
+    botMessage.textContent = responseText;
+    const botTime = document.createElement('span');
+    botTime.className = 'message-time font-mono';
+    botTime.textContent = getTimestamp().split(' ')[1];
+    botRow.append(botMessage, botTime);
     chatHistory.appendChild(botRow);
     chatHistory.scrollTop = chatHistory.scrollHeight;
 
